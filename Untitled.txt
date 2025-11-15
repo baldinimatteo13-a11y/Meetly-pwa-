@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meetly</title>
+
+  <!-- Manifest -->
+  <link rel="manifest" href="data:application/manifest+json,{
+    &quot;name&quot;:&quot;Meetly&quot;,
+    &quot;short_name&quot;:&quot;Meetly&quot;,
+    &quot;start_url&quot;:&quot;./index.html&quot;,
+    &quot;display&quot;:&quot;standalone&quot;,
+    &quot;background_color&quot;:&quot;#ffffff&quot;,
+    &quot;theme_color&quot;:&quot;#6200ea&quot;,
+    &quot;icons&quot;:[{&quot;src&quot;:&quot;icon.png&quot;,&quot;sizes&quot;:&quot;192x192&quot;,&quot;type&quot;:&quot;image/png&quot;}]
+  }" />
+
+  <!-- Colore barra indirizzi -->
+  <meta name="theme-color" content="#6200ea" />
+
+  <!-- Stili -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #222;
+      text-align: center;
+      padding: 40px;
+    }
+    button {
+      background: #6200ea;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Meetly</h1>
+    <p>La tua PWA è pronta!</p>
+  </header>
+
+  <main>
+    <button id="ping">Prova a cliccare</button>
+    <p id="status"></p>
+  </main>
+
+  <!-- Script -->
+  <script>
+    document.getElementById('ping').addEventListener('click', () => {
+      document.getElementById('status').textContent = 'Funziona! 🎉';
+    });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(() => console.log('Service Worker registrato'))
+        .catch(err => console.error('Errore:', err));
+    }
+  </script>
+</body>
+</html>
